@@ -1,0 +1,7 @@
+node_modules/
+*.gguf
+*.safetensors
+*.exe
+*.dll
+*.log
+.env*

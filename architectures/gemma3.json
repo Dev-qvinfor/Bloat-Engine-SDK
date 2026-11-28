@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture": "gemma3",
+  "graph": "gemma3-text",
+  "rope_layout": "split-half",
+  "allow_llama3_rope_scaling": false,
+  "qk_norm": true,
+  "require_qkv_bias": false,
+  "sliding_window": "required",
+  "default_global_attention_every": 6,
+  "skip_rope_every": 0
+}

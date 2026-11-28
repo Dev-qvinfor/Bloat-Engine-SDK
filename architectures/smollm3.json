@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture": "smollm3",
+  "graph": "dense-transformer",
+  "rope_layout": "interleaved",
+  "allow_llama3_rope_scaling": false,
+  "qk_norm": false,
+  "require_qkv_bias": false,
+  "sliding_window": "none",
+  "default_global_attention_every": 0,
+  "skip_rope_every": 4
+}

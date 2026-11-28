@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bloat Engine GGUF architecture profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "architecture": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$" },
+    "graph": { "enum": ["dense-transformer", "gemma3-text"] },
+    "rope_layout": { "enum": ["interleaved", "split-half"] },
+    "allow_llama3_rope_scaling": { "type": "boolean" },
+    "qk_norm": { "type": "boolean" },
+    "require_qkv_bias": { "type": "boolean" },
+    "sliding_window": { "enum": ["none", "optional", "required"] },
+    "default_global_attention_every": { "type": "integer", "minimum": 0, "maximum": 128 },
+    "skip_rope_every": { "type": "integer", "minimum": 0, "maximum": 128 }
+  },
+  "required": [
+    "schema_version", "architecture", "graph", "rope_layout", "allow_llama3_rope_scaling",
+    "qk_norm", "require_qkv_bias", "sliding_window", "default_global_attention_every", "skip_rope_every"
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "graph": { "const": "gemma3-text" } } },
+      "then": { "properties": { "qk_norm": { "const": true }, "sliding_window": { "const": "required" } } }
+    },
+    {
+      "if": { "properties": { "sliding_window": { "const": "none" } } },
+      "then": { "properties": { "default_global_attention_every": { "const": 0 } } }
+    },
+    {
+      "if": { "properties": { "allow_llama3_rope_scaling": { "const": true } } },
+      "then": { "properties": { "rope_layout": { "const": "interleaved" } } }
+    }
+  ]
+}
