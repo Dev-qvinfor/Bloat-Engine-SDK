@@ -6,7 +6,9 @@
   "properties": {
     "schema_version": { "type": "integer", "const": 1 },
     "architecture": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$" },
-    "graph": { "enum": ["dense-transformer", "gemma3-text"] },
+    "graph": {
+      "enum": ["dense-transformer", "gemma3-text", "moe-transformer", "shared-expert-moe", "dense-or-moe"]
+    },
     "rope_layout": { "enum": ["interleaved", "split-half"] },
     "allow_llama3_rope_scaling": { "type": "boolean" },
     "qk_norm": { "type": "boolean" },

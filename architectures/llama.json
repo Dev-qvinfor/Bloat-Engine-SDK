@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "architecture": "llama",
-  "graph": "dense-transformer",
+  "graph": "dense-or-moe",
   "rope_layout": "interleaved",
   "allow_llama3_rope_scaling": true,
   "qk_norm": false,
